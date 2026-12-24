@@ -108,7 +108,7 @@
         modal.id = 'friction-nudge-modal';
 
         let analysisHtml = '';
-        if (analysisResult) {
+        if (analysisResult && analysisResult.recommendation && analysisResult.reasoning) {
             const color = analysisResult.recommendation === 'BUY' ? '#4ade80' :
                 analysisResult.recommendation === 'WAIT' ? '#facc15' : '#f87171';
             analysisHtml = `
