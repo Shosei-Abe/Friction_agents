@@ -1,4 +1,6 @@
 import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
+import { NextResponse } from "next/server";
+import { clerkEnabled } from "@/lib/clerk-config";
 
 const isPublicRoute = createRouteMatcher([
     "/",
@@ -7,11 +9,18 @@ const isPublicRoute = createRouteMatcher([
     "/api/extension/(.*)",
 ]);
 
-export default clerkMiddleware(async (auth, request) => {
+const clerkHandler = clerkMiddleware(async (auth, request) => {
     if (!isPublicRoute(request)) {
         await auth.protect();
     }
 });
+
+// Without Clerk env vars, skip auth entirely so the site still deploys.
+export default clerkEnabled
+    ? clerkHandler
+    : function middleware() {
+          return NextResponse.next();
+      };
 
 export const config = {
     matcher: [

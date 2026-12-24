@@ -4,11 +4,22 @@ import { getTransactions, getUserStats, getUserSettings, seedTransactionsForUser
 
 import { Shield, Banknote, RefreshCw, CreditCard, Settings, Puzzle, BarChart3, ShoppingBag, Hand } from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
+import { clerkEnabled } from "@/lib/clerk-config";
 
 // Force dynamic rendering since this page uses auth
 export const dynamic = 'force-dynamic';
 
 export default async function DashboardPage() {
+    if (!clerkEnabled) {
+        return (
+            <div className="empty-state">
+                <div className="empty-state-title">Auth not configured</div>
+                <div className="empty-state-description">
+                    Set NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY and CLERK_SECRET_KEY to enable sign-in.
+                </div>
+            </div>
+        );
+    }
     const { userId } = await auth();
     const user = await currentUser();
 

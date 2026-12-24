@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { UserButton } from "@clerk/nextjs";
+import { clerkEnabled } from "@/lib/clerk-config";
 import { ElevenLabsClient } from "@/components/ElevenLabsClient";
 import {
     LayoutDashboard,
@@ -58,7 +59,7 @@ export default function DashboardLayout({
                     </Link>
 
                     <div className="flex items-center gap-md" style={{ padding: "var(--spacing-md)" }}>
-                        <UserButton afterSignOutUrl="/" />
+                        {clerkEnabled && <UserButton afterSignOutUrl="/" />}
                         <span className="text-sm text-secondary">Account</span>
                     </div>
                 </div>

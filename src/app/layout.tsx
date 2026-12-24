@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import { ClerkProvider } from "@clerk/nextjs";
 import { dark } from "@clerk/themes";
 import "./globals.css";
+import { clerkEnabled } from "@/lib/clerk-config";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -20,6 +21,16 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const content = (
+    <html lang="en">
+      <body className={inter.variable}>{children}</body>
+    </html>
+  );
+
+  if (!clerkEnabled) {
+    return content;
+  }
+
   return (
     <ClerkProvider
       appearance={{
@@ -32,9 +43,7 @@ export default function RootLayout({
         },
       }}
     >
-      <html lang="en">
-        <body className={inter.variable}>{children}</body>
-      </html>
+      {content}
     </ClerkProvider>
   );
 }

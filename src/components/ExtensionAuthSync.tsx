@@ -2,8 +2,14 @@
 
 import { useUser } from "@clerk/nextjs";
 import { useState } from "react";
+import { clerkEnabled } from "@/lib/clerk-config";
 
 export function ExtensionAuthSync() {
+    if (!clerkEnabled) return null;
+    return <ExtensionAuthSyncInner />;
+}
+
+function ExtensionAuthSyncInner() {
     const { user } = useUser();
     const [copied, setCopied] = useState(false);
 
