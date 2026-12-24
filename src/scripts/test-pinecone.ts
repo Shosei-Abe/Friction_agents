@@ -5,13 +5,13 @@ async function testConnection() {
     console.log('Testing connection...');
 
     // Dynamic imports to ensure dotenv loads first
-    const { pinecone, indexName } = await import('../lib/pinecone');
+    const { getPinecone, indexName } = await import('../lib/pinecone');
     const { getVectorStore } = await import('../lib/langchain');
 
     try {
         // 1. Check Pinecone Client
         console.log(`Checking Pinecone index: ${indexName}...`);
-        const index = pinecone.Index(indexName);
+        const index = getPinecone().Index(indexName);
         const stats = await index.describeIndexStats();
         console.log('✅ Pinecone connected. Stats:', stats);
 

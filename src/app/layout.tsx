@@ -1,18 +1,12 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 import { ClerkProvider } from "@clerk/nextjs";
 import { dark } from "@clerk/themes";
 import "./globals.css";
 import { clerkEnabled } from "@/lib/clerk-config";
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-});
-
 export const metadata: Metadata = {
   title: "Friction - Stop Impulse Buys",
-  description: "Connect your bank, see your subscriptions, and get nudged before you buy. Take control of your spending habits.",
+  description: "Voice-enabled conversational AI shopping assistant for deliberate purchasing decisions (ElevenLabs + GPT-4). 1st Place, Budapest Local Event, ElevenLabs Worldwide Hackathon 2026.",
   keywords: ["impulse buying", "budgeting", "spending tracker", "subscriptions", "financial wellness"],
 };
 
@@ -23,7 +17,7 @@ export default function RootLayout({
 }>) {
   const content = (
     <html lang="en">
-      <body className={inter.variable}>{children}</body>
+      <body>{children}</body>
     </html>
   );
 

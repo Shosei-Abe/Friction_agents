@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ElevenLabsClient } from "@/components/ElevenLabsClient";
+import { DeliberateAssistant } from "@/components/DeliberateAssistant";
 import { Shield, Landmark, Puzzle, Lightbulb, Check, Wallet } from "lucide-react";
 
 export default function LandingPage() {
@@ -15,8 +16,9 @@ export default function LandingPage() {
           <h1>Stop impulse buys before they hit your card</h1>
 
           <p>
-            Connect your bank, see your subscriptions, and get nudged before you buy.
-            Take control of your spending habits with friendly, non-judgmental guidance.
+            Friction is a voice-enabled conversational AI shopping assistant
+            (ElevenLabs Voice API + GPT-4) that helps you make deliberate
+            purchasing decisions instead of impulse buys.
           </p>
 
           <div className="flex gap-md justify-center flex-wrap">
@@ -26,8 +28,18 @@ export default function LandingPage() {
             <Link href="/sign-in" className="btn btn-secondary btn-lg">
               Login
             </Link>
+            <a href="https://www.youtube.com/watch?v=X-1nLby-jS4" target="_blank" rel="noreferrer" className="btn btn-secondary btn-lg">
+              Watch the presentation
+            </a>
           </div>
         </div>
+      </section>
+
+      <section className="container" style={{ paddingBottom: 'var(--spacing-3xl)' }}>
+        <p className="text-center text-sm text-muted mb-md">
+          1st Place — Budapest Local Event, ElevenLabs Worldwide Hackathon 2026
+        </p>
+        <DeliberateAssistant />
       </section>
 
       {/* How It Works */}
@@ -112,10 +124,11 @@ export default function LandingPage() {
                 <div className="flex justify-center mb-sm text-success">
                   <Wallet size={40} />
                 </div>
-                <div className="stat-card-value text-success">€127</div>
-                <div className="stat-card-label">Average monthly savings</div>
+                <div className="stat-card-value text-success">24h</div>
+                <div className="stat-card-label">The deliberation rule</div>
                 <p className="text-sm text-muted mt-md">
-                  Users save an average of €127/month by cancelling impulse purchases
+                  Friction asks you to wait, talk it through, and only buy
+                  what still makes sense tomorrow.
                 </p>
               </div>
             </div>
@@ -126,7 +139,7 @@ export default function LandingPage() {
       {/* CTA Section */}
       <section className="container text-center" style={{ paddingBottom: 'var(--spacing-3xl)' }}>
         <h2 className="mb-md">Ready to take control?</h2>
-        <p className="mb-xl">Join thousands who&apos;ve reduced their impulse spending</p>
+        <p className="mb-xl">Built at the ElevenLabs Worldwide Hackathon 2026 — Budapest Local Event, 1st Place.</p>
         <Link href="/sign-up" className="btn btn-primary btn-lg">
           Start your free trial
         </Link>
