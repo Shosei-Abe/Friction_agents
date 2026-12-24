@@ -1,4 +1,5 @@
 import { SignIn } from "@clerk/nextjs";
+import { clerkEnabled } from "@/lib/clerk-config";
 
 export default function SignInPage() {
     return (
@@ -7,6 +8,7 @@ export default function SignInPage() {
                 <div className="sidebar-logo mb-xl" style={{ fontSize: '2rem' }}>
                     Friction
                 </div>
+                {clerkEnabled ? (
                 <SignIn
                     appearance={{
                         elements: {
@@ -20,6 +22,9 @@ export default function SignInPage() {
                         },
                     }}
                 />
+                ) : (
+                    <p className="text-muted">Auth not configured. Set NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY to enable sign-in.</p>
+                )}
             </div>
         </div>
     );
